@@ -1,10 +1,14 @@
 <script>
   let nom = 'Développeur';
   let age = 25;
+  let email = '';
   
   function direBonjour() {
     alert(`Bonjour ${nom} !`);
   }
+
+  $: presentation = `Je m'appelle ${nom}, j'ai ${age} ans`;  
+
 </script>
 
 <style>
@@ -41,6 +45,19 @@
   button:hover {
     background: #e63300;
   }
+
+  label {
+    display: block;
+    margin: 1rem 0;
+    }
+
+  input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-top: 0.25rem;
+    }
 </style>
 
 <div class="container">
@@ -55,4 +72,31 @@
       Dire bonjour
     </button>
   </div>
+
+<div>
+  <label>
+    Nom :
+    <input bind:value={nom} placeholder="Votre nom" />
+  </label>
+</div>
+
+<div>
+  <label>
+    Âge :
+    <input type="number" bind:value={age} />
+  </label>
+</div>
+
+<div>
+  <label>
+    Email :
+    <input type="email" bind:value={email} placeholder="votre@email.com" />
+  </label>
+</div>
+
+<p><em>{presentation}</em></p>
+{#if email}
+  <p>Email : {email}</p>
+{/if}
+
 </div>
