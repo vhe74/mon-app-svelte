@@ -27,9 +27,6 @@
   
   function basculerTache(id) {
     console.log('Tâche avec l\'ID :', id, ' a été basculée');
-    taches = taches.map(t => 
-      t.id === id ? { ...t, terminee: !t.terminee } : t
-    );
   }
   
   // Variables réactives
@@ -112,7 +109,7 @@
 <div class="todo-app">
   <h1>📋 Ma Liste de Tâches</h1>
   
-  <div class="stats">
+  <div class=   "stats">
     <p><strong>{tachesRestantes}</strong> sur <strong>{tachesTotal}</strong> tâches restantes</p>
   </div>
   
@@ -130,7 +127,7 @@
   {#if taches.length === 0}
     <p>Aucune tâche pour le moment !</p>
   {:else}
-    {#each taches as tache (tache.id)}
+    {#each taches.filter(t => !t.terminee) as tache (tache.id)}
       <TacheItem 
     {tache}
     onToggle={basculerTache}
