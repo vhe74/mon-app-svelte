@@ -1,4 +1,6 @@
 <script>
+  import TacheItem from '$lib/TacheItem.svelte';
+  
   let taches = [
     { id: 1, texte: 'Apprendre Svelte', terminee: false },
     { id: 2, texte: 'Créer une app', terminee: false }
@@ -129,20 +131,11 @@
     <p>Aucune tâche pour le moment !</p>
   {:else}
     {#each taches as tache (tache.id)}
-      <div class="tache" class:terminee={tache.terminee}>
-        <input 
-          type="checkbox" 
-          bind:checked={tache.terminee}
-          on:change={() => basculerTache(tache.id)}
-        />
-        <span class="tache-texte">{tache.texte}</span>
-        <button 
-          class="btn-supprimer"
-          on:click={() => supprimerTache(tache.id)}
-        >
-          Supprimer
-        </button>
-      </div>
+      <TacheItem 
+    {tache}
+    onToggle={basculerTache}
+    onDelete={supprimerTache}
+  />
     {/each}
   {/if}
 </div>
